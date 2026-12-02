@@ -1,0 +1,48 @@
+{
+  "network": "Celo Mainnet (chainId 42220)",
+  "attributionTag": "celo_b37e16324f63",
+  "ownerEoa": "0x8e42133f6be7a27D94856B003ac7FafAaf7004E4",
+  "timestampUtc": "2026-12-02T12:46:08.425Z",
+  "steps": {
+    "grantSession": {
+      "tx": "0x57a3fb55e1a9ea6185afbdb2e5a814150373a059c8b6151396f3b017e0fdaa6f",
+      "sessionPublicKey": "0x0450d10fd354af536c73f01ed90db2e7aafd97db6c65461094483545459a384d6c08fa02f6545e8f053fb7dd50b68a7e98631b38c79788b96bc1d6421e1b37dfd5",
+      "expiry": 1796301973,
+      "policy": {
+        "allowlist": [
+          "USDT.transfer(address,uint256)"
+        ],
+        "dailyUsdtCap": "0.025 USDT"
+      },
+      "erc8004": null,
+      "erc8004PageUrl": null
+    },
+    "withinPolicyExecution": {
+      "tx": "0xaf3d0e5c155604a0bda8ef5c7ff7348bfdadb735f654bad925e482cd8dd69fe6",
+      "amount": "0.01 USDT",
+      "verifiedTagCodes": [
+        "altana",
+        "celo_b37e16324f63"
+      ]
+    },
+    "overspendBlocked": {
+      "blocked": true,
+      "reason": "This session key's spending limit does not cover this in USD₮. Grant a new session key with a higher limit, as limits cannot be raised."
+    },
+    "unauthorizedCallBlocked": {
+      "blocked": true,
+      "reason": "This session key is not allowed to make this call. Grant a new session key that allows it, as permissions cannot be widened."
+    },
+    "revokeSession": {
+      "status": "revoked",
+      "tx": "0x6e05b720ecac66eb09e94bf9dc721ea8657d212aa0f56c50b380555b28e808fc"
+    },
+    "postRevocationBlocked": {
+      "blocked": true,
+      "reason": "Key hash 0x4fcf75363d45d878576214493c6c759cd210533517877e08d4a91a2b8e3d61a1 is unknown. Try again; the debug log has the whole failure."
+    }
+  },
+  "smartWallet": "0x8e42133f6be7a27D94856B003ac7FafAaf7004E4",
+  "altanaExplorerUrl": "https://explorer.altana.network/account/0x8e42133f6be7a27D94856B003ac7FafAaf7004E4",
+  "erc8004AgentCount": "1"
+}

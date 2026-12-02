@@ -1,0 +1,33 @@
+{
+  "network": "Celo Mainnet (chainId 42220)",
+  "attributionTag": "celo_b37e16324f63",
+  "takerWallet": "0x8e42133f6be7a27D94856B003ac7FafAaf7004E4",
+  "timestampUtc": "2026-12-02T13:02:54.697Z",
+  "leg1_usdt_to_wbrl": {
+    "rfqId": "rfq_iIPqOM0ZB4g8bA1a",
+    "sellToken": "0x48065fbbe25f71c9282ddf5e1cd6d6a887483d5e",
+    "buyToken": "0xd76f5faf6888e24d9f04bf92a0c8b921fe4390e0",
+    "sellAmount": "1050000",
+    "buyAmount": "5862268849952596633",
+    "feeAmount": "209",
+    "approvalTx": "0x7339dabc6b3acb87d60fa468f7782065900f72e9054cddf96e1c36e46d964942",
+    "swapTx": "0x3a3dcbb401943cc87ccc497e370aae8eb4103a75c226156e0368a2b4af3ecdf3",
+    "verifiedTagCodes": [
+      "celo_b37e16324f63"
+    ]
+  },
+  "leg2_wbrl_to_usdt": {
+    "rfqId": "rfq_ZL3kSqzTLk_91sAF",
+    "sellToken": "0xd76f5faf6888e24d9f04bf92a0c8b921fe4390e0",
+    "buyToken": "0x48065fbbe25f71c9282ddf5e1cd6d6a887483d5e",
+    "sellAmount": "5862268849952596633",
+    "buyAmount": "1048351",
+    "feeAmount": "1172219326125294",
+    "approvalTx": "0xe7e2324b02688e1b68258de4051f942d7cdf28a0a6989d82450f8ab42014a4bf",
+    "swapTx": "0x05d5ce68c13e055ccd84c26acc023241322fe4e50156bef23a7555841b52907a",
+    "verifiedTagCodes": [
+      "celo_b37e16324f63"
+    ]
+  },
+  "sweepBackToOwnerTx": "0xc4c5c7d65fa89acef5328781613e44cd92cdc2502efeb2334bbccfb0e57aec41"
+}
