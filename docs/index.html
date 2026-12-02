@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestedByAura Celo Guard — Live On-Chain Verifier (Celo Mainnet)</title>
+  <style>
+    :root {
+      --bg: #0b1510;
+      --card: #122119;
+      --card2: #172b20;
+      --border: #254233;
+      --text: #eaf5ee;
+      --muted: #8fb39e;
+      --lime: #fcff52;
+      --green: #35d07f;
+      --red: #ff6b6b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 28px 16px 64px;
+      background: radial-gradient(circle at top right, #163022 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .hero { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+    h1 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(53,208,127,0.14); color: var(--green); border: 1px solid rgba(53,208,127,0.4);
+    }
+    .pill.lime { background: rgba(252,255,82,0.12); color: var(--lime); border-color: rgba(252,255,82,0.45); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .kpi {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    }
+    .kpi .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .kpi .val { font-size: 20px; font-weight: 700; margin-top: 4px; color: var(--text); }
+    .kpi .sm { font-size: 12px; color: var(--muted); margin-top: 2px; word-break: break-all; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px; margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 17px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid rgba(37,66,51,0.7); vertical-align: top; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    code { background: var(--card2); padding: 2px 6px; border-radius: 5px; font-size: 12px; color: #d5f5e3; }
+    a { color: var(--lime); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .btn {
+      background: rgba(53,208,127,0.16); color: var(--green); border: 1px solid rgba(53,208,127,0.5);
+      border-radius: 8px; padding: 7px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .btn:hover { background: rgba(53,208,127,0.28); }
+    .verify-box {
+      margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+      background: var(--card2); border: 1px solid var(--border); font-family: ui-monospace, monospace; font-size: 12.5px;
+      white-space: pre-wrap; color: #c7ebd5;
+    }
+    .tag-ok { color: var(--green); font-weight: 700; }
+    .tag-block { color: var(--red); font-weight: 700; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>TestedByAura Celo Guard</h1>
+      <div class="sub">Non-custodial Altana Smart Agentic Wallet + Textile FX Corridor Agent on Celo Mainnet (Chain 42220)</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <span class="pill lime">ERC-8021: celo_b37e16324f63</span>
+      <span class="pill">ERC-8004 Agent #10211</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="kpi">
+      <div class="lbl">Live Celo Mainnet Balance</div>
+      <div class="val" id="liveCelo">Loading...</div>
+      <div class="sm" id="liveUsdt">Querying forno.celo.org...</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Altana Smart Wallet (EIP-7702)</div>
+      <div class="val" style="font-size:15px;"><code>0x8e42...04E4</code></div>
+      <div class="sm"><a href="https://explorer.altana.network/account/0x8e42133f6be7a27D94856B003ac7FafAaf7004E4" target="_blank">Altana KeyStore Explorer ↗</a></div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">ERC-8004 On-Chain Identity</div>
+      <div class="val" id="live8004">Agent #10211</div>
+      <div class="sm"><a href="https://8004scan.io/agents/celo/10211" target="_blank">8004scan Profile ↗</a></div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Named User &amp; Tracks</div>
+      <div class="val" style="font-size:15px;">Rahman (@TestedByAura)</div>
+      <div class="sm">Altana Smart Wallets + Textile FX</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔍 Live Browser RPC Verifier (ERC-8021 Attribution Tag Check)</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <button class="btn" onclick="verifyLiveTx('0xaf3d0e5c155604a0bda8ef5c7ff7348bfdadb735f654bad925e482cd8dd69fe6', 'Altana Session 0.01 USDT Settlement')">Verify Altana Tx</button>
+      <button class="btn" onclick="verifyLiveTx('0x3a3dcbb401943cc87ccc497e370aae8eb4103a75c226156e0368a2b4af3ecdf3', 'Textile FX Leg 1 (1.05 USDT → 5.8622 wBRL)')">Verify Textile FX Leg 1</button>
+      <button class="btn" onclick="verifyLiveTx('0x05d5ce68c13e055ccd84c26acc023241322fe4e50156bef23a7555841b52907a', 'Textile FX Leg 2 (5.8622 wBRL → 1.0483 USDT)')">Verify Textile FX Leg 2</button>
+    </div>
+    <div id="verifyOut" class="verify-box">Click any button above to fetch raw calldata live from https://forno.celo.org and decode the ERC-8021 attribution suffix in your browser.</div>
+  </div>
+
+  <div class="card">
+    <h2>🛡️ Track 1 · Altana Smart Agentic Wallet Proofs (5/5 Live on Celo Mainnet)</h2>
+    <table>
+      <thead><tr><th>Step</th><th>Guardrail / Action</th><th>On-Chain Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Grant Scoped Session Key</strong><br><small>Allowlist: <code>USDT.transfer</code> · Cap: <code>0.025 USDT/day</code> · 24h expiry</small></td><td><a href="https://celoscan.io/tx/0x57a3fb55e1a9ea6185afbdb2e5a814150373a059c8b6151396f3b017e0fdaa6f" target="_blank">0x57a3fb55...fdaa6f ↗</a></td></tr>
+        <tr><td>2</td><td><strong>Within-Policy Settlement (0.01 USDT)</strong><br><small>Executed by worker session key</small></td><td><span class="tag-ok">CONFIRMED</span> · <a href="https://celoscan.io/tx/0xaf3d0e5c155604a0bda8ef5c7ff7348bfdadb735f654bad925e482cd8dd69fe6" target="_blank">0xaf3d0e5c...d69fe6 ↗</a> · <code>["altana","celo_b37e16324f63"]</code></td></tr>
+        <tr><td>3</td><td><strong>Overspend Attempt (0.05 USDT &gt; 0.025 cap)</strong></td><td><span class="tag-block">BLOCKED ON-CHAIN</span> · <code>spending limit does not cover this in USD₮</code></td></tr>
+        <tr><td>4</td><td><strong>Unauthorized Call (USDT.approve)</strong></td><td><span class="tag-block">BLOCKED ON-CHAIN</span> · <code>session key is not allowed to make this call</code></td></tr>
+        <tr><td>5</td><td><strong>1-Tx Kill Switch (revokeSession)</strong></td><td><span class="tag-ok">REVOKED</span> · <a href="https://celoscan.io/tx/0x6e05b720ecac66eb09e94bf9dc721ea8657d212aa0f56c50b380555b28e808fc" target="_blank">0x6e05b720...e808fc ↗</a> · Post-revoke call rejected</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>💱 Track 2 · Stablecoin Corridors via Textile FX (Bidirectional Celo Mainnet)</h2>
+    <table>
+      <thead><tr><th>Leg</th><th>Corridor &amp; Amount</th><th>On-Chain Swap Tx</th><th>ERC-8021 Tag</th></tr></thead>
+      <tbody>
+        <tr><td>Leg 1</td><td><code>1.05 USD₮ → 5.8622 wBRL</code> (fee 0.02%)</td><td><a href="https://celoscan.io/tx/0x3a3dcbb401943cc87ccc497e370aae8eb4103a75c226156e0368a2b4af3ecdf3" target="_blank">0x3a3dcbb4...3ecdf3 ↗</a></td><td><code>["celo_b37e16324f63"]</code></td></tr>
+        <tr><td>Leg 2</td><td><code>5.8622 wBRL → 1.0483 USD₮</code> (fee 0.02%)</td><td><a href="https://celoscan.io/tx/0x05d5ce68c13e055ccd84c26acc023241322fe4e50156bef23a7555841b52907a" target="_blank">0x05d5ce68...52907a ↗</a></td><td><code>["celo_b37e16324f63"]</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const RPC = "https://forno.celo.org";
+const WALLET = "0x8e42133f6be7a27D94856B003ac7FafAaf7004E4";
+const USDT = "0x48065fbbe25f71c9282ddf5e1cd6d6a887483d5e";
+const REG8004 = "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432";
+
+async function rpc(method, params) {
+  const r = await fetch(RPC, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params })
+  });
+  return (await r.json()).result;
+}
+
+async function loadLive() {
+  try {
+    const celoHex = await rpc("eth_getBalance", [WALLET, "latest"]);
+    const celoVal = (Number(BigInt(celoHex)) / 1e18).toFixed(4);
+    document.getElementById("liveCelo").textContent = celoVal + " CELO";
+    const padded = WALLET.toLowerCase().replace("0x", "").padStart(64, "0");
+    const usdtHex = await rpc("eth_call", [{ to: USDT, data: "0x70a08231" + padded }, "latest"]);
+    const usdtVal = (Number(BigInt(usdtHex)) / 1e6).toFixed(4);
+    document.getElementById("liveUsdt").textContent = "USDT: " + usdtVal + " · Live from forno.celo.org";
+    const cntHex = await rpc("eth_call", [{ to: REG8004, data: "0x70a08231" + padded }, "latest"]);
+    document.getElementById("live8004").textContent = "Agent #10211 (NFT count: " + BigInt(cntHex).toString() + ")";
+  } catch (e) {
+    document.getElementById("liveCelo").textContent = "RPC error";
+  }
+}
+
+async function verifyLiveTx(hash, label) {
+  const box = document.getElementById("verifyOut");
+  box.textContent = "Fetching " + hash + " from Celo Mainnet RPC...";
+  try {
+    const tx = await rpc("eth_getTransactionByHash", [hash]);
+    const input = tx.input || "";
+    const bytes = [];
+    for (let i = 2; i < input.length; i += 2) bytes.push(parseInt(input.slice(i, i + 2), 16));
+    const ascii = bytes.map(b => (b >= 32 && b <= 126) ? String.fromCharCode(b) : ".").join("");
+    const hasTag = ascii.includes("celo_b37e16324f63");
+    const hasAltana = ascii.includes("altana");
+    box.textContent =
+      `Verified: ${label}\n` +
+      `Tx Hash : ${hash}\n` +
+      `Block   : ${parseInt(tx.blockNumber, 16)}\n` +
+      `ERC-8021 Attribution Detected: ${hasTag ? "✅ YES (celo_b37e16324f63" + (hasAltana ? " + altana" : "") + ")" : "❌ Not found"}\n` +
+      `Trailing Calldata ASCII: ...${ascii.slice(-72)}`;
+  } catch (e) {
+    box.textContent = "Error: " + e.message;
+  }
+}
+
+loadLive();
+</script>
+</body>
+</html>
