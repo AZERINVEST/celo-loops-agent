@@ -1,14 +1,14 @@
 {
   "name": "celo-loops-agent",
   "version": "1.0.0",
-  "description": "",
+  "description": "TestedByAura Celo Guard — Autonomous Stablecoin Corridor & Altana EIP-7702 Smart Agentic Wallet on Celo Mainnet",
   "main": "index.js",
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test test/agent-flow.test.mjs"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": ["celo", "altana", "eip-7702", "erc-8004", "erc-8021", "stablecoin"],
+  "author": "Rahman Huseynov (@TestedByAura)",
   "license": "ISC",
   "type": "module",
   "dependencies": {

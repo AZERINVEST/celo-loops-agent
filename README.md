@@ -60,6 +60,8 @@ npm install
 # TEXTILE_API_KEY=tx_live_...
 # LOOPS_ATTRIBUTION_TAG=celo_b37e16324f63
 
+npm run build                # Build static bundle
+npm test                     # Run 5/5 automated guardrail & flow tests
 node src/run-demo.mjs        # Altana Smart Wallet + guardrails + kill switch
 node src/run-textile-fx.mjs  # Textile FX USDT <-> wBRL corridor swaps (ERC-8021 tagged)
 ```
